@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Track Parcel</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background:#f4f6f9;
+}
+
+.track-card{
+    max-width:600px;
+    margin:auto;
+    margin-top:70px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card shadow track-card">
+
+<div class="card-header bg-success text-white text-center">
+<h3> Track Parcel</h3>
+</div>
+
+<div class="card-body">
+
+<form method="POST">
+
+<div class="mb-3">
+<label class="form-label">Tracking Number</label>
+<input type="text" name="tracking" class="form-control" placeholder="Enter Tracking Number" required>
+</div>
+
+<div class="d-flex justify-content-between">
+
+<a href="/" class="btn btn-secondary">
+⬅ Back
+</a>
+
+<button type="submit" class="btn btn-primary">
+ Track Parcel
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+
+{% if parcel %}
+
+<div class="card shadow mt-4 track-card">
+
+<div class="card-header bg-dark text-white text-center">
+<h4> Parcel Details</h4>
+</div>
+
+<div class="card-body">
+
+<p><strong>Tracking ID :</strong> {{parcel.tracking_number}}</p>
+<p><strong>Sender :</strong> {{parcel.sender_name}}</p>
+<p><strong>Receiver :</strong> {{parcel.receiver_name}}</p>
+
+<p>
+<strong>Status :</strong>
+
+<span class="badge bg-success">
+{{parcel.status}}
+</span>
+
+</p>
+
+</div>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
